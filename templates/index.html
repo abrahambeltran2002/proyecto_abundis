@@ -27,8 +27,8 @@
         radial-gradient(circle at 20% 20%, rgba(55, 48, 163, 0.11), transparent 45%),
         radial-gradient(circle at 80% 75%, rgba(15, 118, 110, 0.12), transparent 45%),
         linear-gradient(160deg, #ede8de 0%, #e1dbd0 100%);
-      --splash-card: rgba(244, 240, 232, 0.92);
-      --topbar-bg: rgba(244, 240, 232, 0.9);
+      --splash-card: rgba(244, 240, 232, 0.94);
+      --topbar-bg: rgba(244, 240, 232, 0.92);
       --surface: #f4f0e8;
       --surface-subtle: #eae4d9;
       --input-bg: #e5dfd3;
@@ -47,7 +47,9 @@
       --accent-border: #b8e3dc;
       --rec-text: #114742;
       --rec-track: #c4e6e0;
+      --kw-track: #dcd6ca;
       --bar-grad: linear-gradient(90deg, #0f766e, #3730a3);
+      --kw-bar-grad: linear-gradient(90deg, #4338ca, #0f766e);
       --gold: #b45309;
       --gold-soft: #fef3c7;
       --num-bg: #fef3c7;
@@ -64,6 +66,9 @@
       --danger-badge-bg: #fee2e2;
       --danger-badge-text: #b91c1c;
       --overlay-bg: rgba(28, 25, 23, 0.55);
+      --scroll-track: #dfd9cc;
+      --scroll-thumb: #b5ad9e;
+      --scroll-thumb-hover: #968d7d;
       --radius-lg: 18px;
       --radius-md: 11px;
       --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06);
@@ -79,8 +84,8 @@
         radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.16), transparent 45%),
         radial-gradient(circle at 80% 75%, rgba(20, 184, 166, 0.14), transparent 45%),
         linear-gradient(160deg, #131823 0%, #0e121a 100%);
-      --splash-card: rgba(25, 31, 44, 0.92);
-      --topbar-bg: rgba(22, 27, 38, 0.9);
+      --splash-card: rgba(25, 31, 44, 0.94);
+      --topbar-bg: rgba(22, 27, 38, 0.92);
       --surface: #19202e;
       --surface-subtle: #202838;
       --input-bg: #131822;
@@ -99,7 +104,9 @@
       --accent-border: rgba(20, 184, 166, 0.28);
       --rec-text: #ccfbf1;
       --rec-track: rgba(20, 184, 166, 0.2);
+      --kw-track: rgba(129, 140, 248, 0.18);
       --bar-grad: linear-gradient(90deg, #14b8a6, #818cf8);
+      --kw-bar-grad: linear-gradient(90deg, #818cf8, #14b8a6);
       --gold: #fbbf24;
       --gold-soft: rgba(251, 191, 36, 0.15);
       --num-bg: rgba(251, 191, 36, 0.16);
@@ -116,6 +123,9 @@
       --danger-badge-bg: rgba(239, 68, 68, 0.18);
       --danger-badge-text: #fca5a5;
       --overlay-bg: rgba(7, 10, 16, 0.68);
+      --scroll-track: #12161f;
+      --scroll-thumb: #334155;
+      --scroll-thumb-hover: #475569;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 14px 30px -8px rgba(0, 0, 0, 0.45), 0 4px 12px -6px rgba(0, 0, 0, 0.3);
       --splash-shadow: 0 28px 65px -15px rgba(0, 0, 0, 0.65);
@@ -123,6 +133,27 @@
 
     * {
       box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+
+    *::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
+      border: 2px solid var(--scroll-track);
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
     }
 
     body {
@@ -306,12 +337,12 @@
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .btn-start:hover {
+    .btn-start:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 16px 28px -6px rgba(55, 48, 163, 0.5);
     }
 
-    .btn-start:active {
+    .btn-start:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -546,7 +577,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 28px 24px 48px;
     }
 
     .hero {
@@ -565,7 +596,7 @@
       margin: 0;
       color: var(--text-muted);
       font-size: 15px;
-      max-width: 720px;
+      max-width: 740px;
     }
 
     .alert {
@@ -668,6 +699,12 @@
       color: var(--text-muted);
     }
 
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .form-row {
       display: flex;
       gap: 12px;
@@ -686,10 +723,40 @@
       flex: 0 0 110px;
     }
 
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     label {
       font-size: 12px;
       font-weight: 600;
       color: var(--label-text);
+    }
+
+    .filter-input {
+      width: 138px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .filter-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .filter-input:focus {
+      outline: none;
+      background: var(--input-focus-bg);
+      border-color: var(--primary);
     }
 
     input[type="number"],
@@ -714,6 +781,13 @@
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
     }
 
+    input:disabled,
+    select:disabled,
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .btn {
       height: 40px;
       padding: 0 18px;
@@ -731,7 +805,7 @@
       white-space: nowrap;
     }
 
-    .btn:active {
+    .btn:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -741,7 +815,7 @@
       box-shadow: 0 4px 12px rgba(55, 48, 163, 0.25);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
     }
 
@@ -751,7 +825,7 @@
       box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
     }
 
-    .btn-accent:hover {
+    .btn-accent:hover:not(:disabled) {
       background: var(--accent-hover);
     }
 
@@ -761,7 +835,7 @@
       border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--primary-soft-hover);
     }
 
@@ -770,12 +844,31 @@
       color: var(--danger-text);
     }
 
-    .btn-danger-soft:hover {
+    .btn-danger-soft:hover:not(:disabled) {
       background: var(--danger-btn-hover);
     }
 
-    .results-section {
+    .results-wrapper {
       margin-top: 24px;
+    }
+
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .results-heading {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .results-section {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
@@ -801,8 +894,16 @@
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .result-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .result-title {
@@ -812,7 +913,7 @@
     }
 
     .result-sub {
-      margin: -6px 0 14px;
+      margin: 0 0 14px;
       font-size: 12.5px;
       color: var(--text-muted);
     }
@@ -828,7 +929,29 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 280px;
+      max-width: 240px;
+    }
+
+    .mini-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
     }
 
     .kw-list,
@@ -842,30 +965,76 @@
     }
 
     .kw-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 12px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       background: var(--surface-subtle);
       border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .kw-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kw-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .kw-rank {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
     }
 
     .kw-word {
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
       font-family: 'JetBrains Mono', monospace;
+      word-break: break-word;
     }
 
     .kw-score {
-      font-size: 12px;
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--text-muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .kw-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--kw-track);
+      overflow: hidden;
+    }
+
+    .kw-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--kw-bar-grad);
     }
 
     .rec-item {
@@ -883,6 +1052,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .rec-left {
@@ -890,6 +1060,14 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .rec-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .rec-rank {
@@ -945,6 +1123,20 @@
       margin: 0;
     }
 
+    .footer {
+      max-width: 1120px;
+      margin: 36px auto 0;
+      padding: 18px 24px 36px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
     .loading-overlay {
       position: fixed;
       inset: 0;
@@ -967,7 +1159,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 26px 30px;
-      max-width: 380px;
+      max-width: 400px;
       width: 100%;
       text-align: center;
       box-shadow: var(--splash-shadow);
@@ -997,6 +1189,14 @@
       font-size: 13px;
       color: var(--text-muted);
       margin: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -1099,7 +1299,7 @@
   <main class="container" id="mainStudio">
     <section class="hero">
       <h1>Análisis y Recomendación de Libros</h1>
-      <p>Extrae obras desde Project Gutenberg, calcula vectores de relevancia y similitud con PySpark y explora términos clave o títulos afines.</p>
+      <p>Sigue el flujo de ingesta (01), cálculo distribuido con PySpark (02) y consulta de términos o afinidades (03–04) sobre tu biblioteca local.</p>
     </section>
 
     {% if mensaje %}
@@ -1128,7 +1328,12 @@
             </div>
           </div>
         </div>
-        <form method="POST" class="form-row" data-loading="Descargando libros desde Gutenberg...">
+        <form
+          method="POST"
+          class="form-row"
+          data-loading="Descargando libros desde Gutenberg..."
+          data-loading-sub="Obteniendo textos disponibles y guardándolos en el catálogo local."
+        >
           <input type="hidden" name="accion" value="descargar" />
           <div class="field compact">
             <label for="cantidad_descarga">Cantidad</label>
@@ -1145,13 +1350,20 @@
             <div class="step-badge">02</div>
             <div>
               <h2 class="card-title">Motor de Similitud con PySpark</h2>
-              <p class="card-desc">Genera vectores de pesos y matriz de similitud guardados en disco.</p>
+              <p class="card-desc">Genera vectores de pesos TF-IDF y matriz de similitud guardados en disco.</p>
             </div>
           </div>
         </div>
-        <form method="POST" class="form-row" data-loading="Procesando textos y calculando similitud con PySpark...">
+        <form
+          method="POST"
+          class="form-row"
+          data-loading="Procesando textos y calculando similitud con PySpark..."
+          data-loading-sub="Si es la primera ejecución del ciclo, iniciar Spark puede tomar unos segundos extra."
+        >
           <input type="hidden" name="accion" value="similitud" />
-          <button type="submit" class="btn btn-accent" style="width: 100%;">Calcular matriz de similitudes</button>
+          <button type="submit" class="btn btn-accent" style="width: 100%;" {% if not libros %}disabled{% endif %}>
+            Calcular matriz de similitudes
+          </button>
         </form>
       </article>
 
@@ -1166,23 +1378,40 @@
             </div>
           </div>
         </div>
-        <form method="POST" class="form-row" data-loading="Consultando términos representativos...">
+        <form
+          method="POST"
+          class="form-stack"
+          data-loading="Consultando términos representativos..."
+          data-loading-sub="Leyendo los vectores calculados para extraer el ranking de términos."
+        >
           <input type="hidden" name="accion" value="palabras" />
-          <div class="field">
-            <label for="libro_palabras">Libro</label>
-            <select id="libro_palabras" name="libro_palabras" required>
-              {% for libro in libros %}
-                <option value="{{ libro }}" title="{{ libro }}" {% if libro_descrito == libro %}selected{% endif %}>
-                  {{ formatear_titulo(libro) }}
-                </option>
-              {% endfor %}
-            </select>
+          <div class="form-row">
+            <div class="field">
+              <div class="label-row">
+                <label for="libro_palabras">Libro</label>
+                <input
+                  type="search"
+                  class="filter-input js-select-filter"
+                  data-target="libro_palabras"
+                  placeholder="Filtrar título..."
+                  aria-label="Filtrar libro para palabras clave"
+                  {% if not libros %}disabled{% endif %}
+                />
+              </div>
+              <select id="libro_palabras" name="libro_palabras" required {% if not libros %}disabled{% endif %}>
+                {% for libro in libros %}
+                  <option value="{{ libro }}" title="{{ libro }}" {% if libro_descrito == libro %}selected{% endif %}>
+                    {{ formatear_titulo(libro) }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field compact">
+              <label for="cantidad_palabras">Top N</label>
+              <input id="cantidad_palabras" type="number" name="cantidad_palabras" min="1" max="50" value="10" required {% if not libros %}disabled{% endif %} />
+            </div>
+            <button type="submit" class="btn btn-secondary" {% if not libros %}disabled{% endif %}>Mostrar palabras</button>
           </div>
-          <div class="field compact">
-            <label for="cantidad_palabras">Top N</label>
-            <input id="cantidad_palabras" type="number" name="cantidad_palabras" min="1" max="50" value="10" required />
-          </div>
-          <button type="submit" class="btn btn-secondary">Mostrar palabras</button>
         </form>
       </article>
 
@@ -1197,23 +1426,41 @@
             </div>
           </div>
         </div>
-        <form method="POST" class="form-row" data-loading="Buscando libros similares...">
+        <form
+          method="POST"
+          id="formRecomendar"
+          class="form-stack"
+          data-loading="Buscando libros similares..."
+          data-loading-sub="Ordenando obras por similitud coseno desde la matriz almacenada."
+        >
           <input type="hidden" name="accion" value="recomendar" />
-          <div class="field">
-            <label for="libro_recomendar">Libro de referencia</label>
-            <select id="libro_recomendar" name="libro_recomendar" required>
-              {% for libro in libros %}
-                <option value="{{ libro }}" title="{{ libro }}" {% if libro_base_rec == libro %}selected{% endif %}>
-                  {{ formatear_titulo(libro) }}
-                </option>
-              {% endfor %}
-            </select>
+          <div class="form-row">
+            <div class="field">
+              <div class="label-row">
+                <label for="libro_recomendar">Libro de referencia</label>
+                <input
+                  type="search"
+                  class="filter-input js-select-filter"
+                  data-target="libro_recomendar"
+                  placeholder="Filtrar título..."
+                  aria-label="Filtrar libro de referencia"
+                  {% if not libros %}disabled{% endif %}
+                />
+              </div>
+              <select id="libro_recomendar" name="libro_recomendar" required {% if not libros %}disabled{% endif %}>
+                {% for libro in libros %}
+                  <option value="{{ libro }}" title="{{ libro }}" {% if libro_base_rec == libro %}selected{% endif %}>
+                    {{ formatear_titulo(libro) }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field compact">
+              <label for="cantidad_recomendaciones">Cantidad</label>
+              <input id="cantidad_recomendaciones" type="number" name="cantidad_recomendaciones" min="1" max="20" value="3" required {% if not libros %}disabled{% endif %} />
+            </div>
+            <button type="submit" class="btn btn-primary" {% if not libros %}disabled{% endif %}>Recomendar libros</button>
           </div>
-          <div class="field compact">
-            <label for="cantidad_recomendaciones">Cantidad</label>
-            <input id="cantidad_recomendaciones" type="number" name="cantidad_recomendaciones" min="1" max="20" value="3" required />
-          </div>
-          <button type="submit" class="btn btn-primary">Recomendar libros</button>
         </form>
       </article>
 
@@ -1228,10 +1475,25 @@
             </div>
           </div>
         </div>
-        <form method="POST" class="form-row" data-loading="Eliminando libros seleccionados...">
+        <form
+          method="POST"
+          class="form-row"
+          data-loading="Eliminando libros seleccionados..."
+          data-loading-sub="Actualizando el catálogo local de archivos de texto."
+        >
           <input type="hidden" name="accion" value="borrar" />
           <div class="field">
-            <label for="libro_borrar">Libro a eliminar</label>
+            <div class="label-row">
+              <label for="libro_borrar">Libro a eliminar</label>
+              <input
+                type="search"
+                class="filter-input js-select-filter"
+                data-target="libro_borrar"
+                placeholder="Filtrar título..."
+                aria-label="Filtrar libro a eliminar"
+                {% if not libros %}disabled{% endif %}
+              />
+            </div>
             <select id="libro_borrar" name="libro_borrar" {% if not libros %}disabled{% endif %}>
               {% if libros %}
                 {% for libro in libros %}
@@ -1258,85 +1520,163 @@
     </div>
 
     {% if palabras_resultado is not none or recomendaciones_resultado is not none %}
-      <section class="results-section" id="resultados">
-        {% if palabras_resultado is not none %}
-          <div class="result-card">
-            <div class="result-header">
-              <h3 class="result-title">Palabras Clave</h3>
-              {% if libro_descrito %}
-                <span class="result-book" title="{{ libro_descrito }}">{{ formatear_titulo(libro_descrito) }}</span>
-              {% endif %}
-            </div>
-            {% if palabras_resultado %}
-              <ul class="kw-list">
-                {% for item in palabras_resultado %}
-                  <li class="kw-item">
-                    {% if item is mapping %}
-                      <span class="kw-word">{{ item.get('palabra', item.get('termino', item)) }}</span>
-                      <span class="kw-score">peso: {{ item.get('peso', item.get('score', '')) }}</span>
-                    {% elif item is sequence and item is not string and item|length >= 2 %}
-                      <span class="kw-word">{{ item[0] }}</span>
-                      <span class="kw-score">peso: {{ item[1] }}</span>
-                    {% else %}
-                      <span class="kw-word">{{ item }}</span>
-                    {% endif %}
-                  </li>
-                {% endfor %}
-              </ul>
-            {% else %}
-              <p class="empty-state">No se encontraron palabras clave para este libro.</p>
-            {% endif %}
-          </div>
-        {% endif %}
+      <div class="results-wrapper" id="resultadosWrapper">
+        <div class="results-toolbar">
+          <h2 class="results-heading">Resultados del Análisis</h2>
+          <button type="button" class="pill pill-btn" id="btnLimpiarResultados" title="Ocultar sección de resultados">
+            ✕ Limpiar resultados
+          </button>
+        </div>
 
-        {% if recomendaciones_resultado is not none %}
-          <div class="result-card">
-            <div class="result-header">
-              <h3 class="result-title">Libros Recomendados</h3>
-              {% if libro_base_rec %}
-                <span class="result-book" title="{{ libro_base_rec }}">{{ formatear_titulo(libro_base_rec) }}</span>
+        <section class="results-section" id="resultados">
+          {% if palabras_resultado is not none %}
+            {% set ns_kw = namespace(max_peso=0.0) %}
+            {% for item in palabras_resultado %}
+              {% if item is mapping %}
+                {% set raw_p = item.get('peso', item.get('score', 0)) %}
+              {% elif item is sequence and item is not string and item|length >= 2 %}
+                {% set raw_p = item[1] %}
+              {% else %}
+                {% set raw_p = 0 %}
+              {% endif %}
+              {% set p_val = raw_p|float(default=0.0) %}
+              {% if p_val > ns_kw.max_peso %}
+                {% set ns_kw.max_peso = p_val %}
+              {% endif %}
+            {% endfor %}
+
+            <div class="result-card">
+              <div class="result-header">
+                <h3 class="result-title">Palabras Clave</h3>
+                <div class="result-header-actions">
+                  {% if libro_descrito %}
+                    <span class="result-book" title="{{ libro_descrito }}">{{ formatear_titulo(libro_descrito) }}</span>
+                  {% endif %}
+                  {% if palabras_resultado %}
+                    <button type="button" class="mini-btn" id="btnCopiarPalabras" title="Copiar términos y pesos">
+                      Copiar lista
+                    </button>
+                  {% endif %}
+                </div>
+              </div>
+              <p class="result-sub">
+                {{ palabras_resultado|length }} término(s) ordenados por relevancia TF-IDF en la obra.
+              </p>
+              {% if palabras_resultado %}
+                <ul class="kw-list" id="listaPalabrasClave">
+                  {% for item in palabras_resultado %}
+                    {% if item is mapping %}
+                      {% set kw_label = item.get('palabra', item.get('termino', item)) %}
+                      {% set kw_raw = item.get('peso', item.get('score', none)) %}
+                    {% elif item is sequence and item is not string and item|length >= 2 %}
+                      {% set kw_label = item[0] %}
+                      {% set kw_raw = item[1] %}
+                    {% else %}
+                      {% set kw_label = item %}
+                      {% set kw_raw = none %}
+                    {% endif %}
+                    {% set kw_num = kw_raw|float(default=-1.0) if kw_raw is not none else -1.0 %}
+                    {% set kw_pct = ((kw_num / ns_kw.max_peso) * 100) if (kw_num >= 0 and ns_kw.max_peso > 0) else 0 %}
+
+                    <li class="kw-item" data-copy-text="#{{ loop.index }} {{ kw_label }}{% if kw_raw is not none %} (peso: {{ kw_raw }}){% endif %}">
+                      <div class="kw-top">
+                        <div class="kw-left">
+                          <span class="kw-rank">#{{ loop.index }}</span>
+                          <span class="kw-word">{{ kw_label }}</span>
+                        </div>
+                        {% if kw_raw is not none %}
+                          <span class="kw-score">peso: {{ kw_raw }}</span>
+                        {% endif %}
+                      </div>
+                      {% if kw_num >= 0 and ns_kw.max_peso > 0 %}
+                        <div class="kw-bar-track">
+                          <div class="kw-bar-fill" style="width: {{ '%.1f'|format(kw_pct) }}%;"></div>
+                        </div>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p class="empty-state">No se encontraron palabras clave para este libro.</p>
               {% endif %}
             </div>
-            <p class="result-sub">
-              Ordenados de mayor a menor afinidad temática según la similitud coseno entre vectores TF-IDF.
-            </p>
-            {% if recomendaciones_resultado %}
-              <ul class="rec-list">
-                {% for rec in recomendaciones_resultado %}
-                  <li class="rec-item">
-                    <div class="rec-top">
-                      <div class="rec-left">
-                        <span class="rec-rank">#{{ loop.index }}</span>
-                        <span class="rec-name" title="{{ rec.libro }}">{{ formatear_titulo(rec.libro) }}</span>
+          {% endif %}
+
+          {% if recomendaciones_resultado is not none %}
+            <div class="result-card">
+              <div class="result-header">
+                <h3 class="result-title">Libros Recomendados</h3>
+                <div class="result-header-actions">
+                  {% if libro_base_rec %}
+                    <span class="result-book" title="{{ libro_base_rec }}">{{ formatear_titulo(libro_base_rec) }}</span>
+                  {% endif %}
+                  {% if recomendaciones_resultado %}
+                    <button type="button" class="mini-btn" id="btnCopiarRecomendaciones" title="Copiar recomendaciones">
+                      Copiar lista
+                    </button>
+                  {% endif %}
+                </div>
+              </div>
+              <p class="result-sub">
+                {{ recomendaciones_resultado|length }} título(s) más afines según la similitud coseno entre vectores TF-IDF.
+              </p>
+              {% if recomendaciones_resultado %}
+                <ul class="rec-list" id="listaRecomendaciones">
+                  {% for rec in recomendaciones_resultado %}
+                    {% set titulo_limpio = formatear_titulo(rec.libro) %}
+                    <li
+                      class="rec-item"
+                      data-copy-text="#{{ loop.index }} {{ titulo_limpio }}{% if rec.sim_float is not none %} — Similitud: {{ rec.pct_fmt }} ({{ rec.sim_fmt }}){% endif %}"
+                    >
+                      <div class="rec-top">
+                        <div class="rec-left">
+                          <span class="rec-rank">#{{ loop.index }}</span>
+                          <span class="rec-name" title="{{ rec.libro }}">{{ titulo_limpio }}</span>
+                        </div>
+                        <div class="rec-right">
+                          {% if rec.sim_float is not none %}
+                            <span class="rec-badge" title="Índice coseno exacto: {{ rec.sim_exacto }}">
+                              Similitud: {{ rec.pct_fmt }} ({{ rec.sim_fmt }})
+                            </span>
+                          {% endif %}
+                          <button
+                            type="button"
+                            class="mini-btn js-use-as-base"
+                            data-book="{{ rec.libro }}"
+                            title="Usar este libro como nueva referencia"
+                          >
+                            Usar como base
+                          </button>
+                        </div>
                       </div>
                       {% if rec.sim_float is not none %}
-                        <span class="rec-badge" title="Índice coseno exacto: {{ rec.sim_exacto }}">
-                          Similitud: {{ rec.pct_fmt }} ({{ rec.sim_fmt }})
-                        </span>
+                        <div class="rec-bar-track">
+                          <div class="rec-bar-fill" style="width: {{ rec.ancho }}%;"></div>
+                        </div>
                       {% endif %}
-                    </div>
-                    {% if rec.sim_float is not none %}
-                      <div class="rec-bar-track">
-                        <div class="rec-bar-fill" style="width: {{ rec.ancho }}%;"></div>
-                      </div>
-                    {% endif %}
-                  </li>
-                {% endfor %}
-              </ul>
-            {% else %}
-              <p class="empty-state">No hay recomendaciones disponibles para este libro.</p>
-            {% endif %}
-          </div>
-        {% endif %}
-      </section>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p class="empty-state">No hay recomendaciones disponibles para este libro.</p>
+              {% endif %}
+            </div>
+          {% endif %}
+        </section>
+      </div>
     {% endif %}
   </main>
+
+  <footer class="footer">
+    <span>Gutenberg Studio · Flask + Apache PySpark (TF-IDF & Similitud Coseno)</span>
+    <button type="button" class="mini-btn" id="btnFooterPortada">Volver a la portada</button>
+  </footer>
 
   <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
     <div class="loading-box">
       <div class="spinner"></div>
       <p class="loading-title" id="loadingText">Procesando solicitud...</p>
-      <p class="loading-sub">Esto puede tomar unos segundos según el volumen de libros.</p>
+      <p class="loading-sub" id="loadingSub">Esto puede tomar unos segundos según el volumen de libros.</p>
     </div>
   </div>
 
@@ -1344,6 +1684,9 @@
     const splash = document.getElementById('splashScreen');
     const btnIniciar = document.getElementById('btnIniciar');
     const btnReabrirPortada = document.getElementById('btnReabrirPortada');
+    const btnFooterPortada = document.getElementById('btnFooterPortada');
+    const btnLimpiarResultados = document.getElementById('btnLimpiarResultados');
+    const loadingOverlay = document.getElementById('loadingOverlay');
     const hasState = document.body.dataset.hasState === '1';
     const themeToggles = document.querySelectorAll('.js-theme-toggle');
 
@@ -1358,6 +1701,12 @@
       document.querySelectorAll('.js-theme-label').forEach((el) => {
         el.textContent = labelText;
       });
+    }
+
+    function abrirPortada() {
+      if (splash) {
+        splash.classList.remove('is-instant-hide', 'is-hidden', 'is-opening');
+      }
     }
 
     aplicarTema(document.documentElement.getAttribute('data-theme') || 'parchment');
@@ -1389,23 +1738,138 @@
       });
     }
 
-    if (btnReabrirPortada && splash) {
-      btnReabrirPortada.addEventListener('click', () => {
-        splash.classList.remove('is-instant-hide', 'is-hidden', 'is-opening');
+    if (btnReabrirPortada) btnReabrirPortada.addEventListener('click', abrirPortada);
+    if (btnFooterPortada) btnFooterPortada.addEventListener('click', abrirPortada);
+
+    if (btnLimpiarResultados) {
+      btnLimpiarResultados.addEventListener('click', () => {
+        const wrapper = document.getElementById('resultadosWrapper');
+        if (wrapper) {
+          wrapper.style.display = 'none';
+        }
       });
     }
 
-    document.querySelectorAll('form[data-loading]').forEach((form) => {
-      form.addEventListener('submit', () => {
-        const msg = form.getAttribute('data-loading') || 'Procesando solicitud...';
-        const textEl = document.getElementById('loadingText');
-        const overlay = document.getElementById('loadingOverlay');
-        if (textEl) textEl.textContent = msg;
-        if (overlay) overlay.classList.add('active');
+    // Copiar listas de resultados al portapapeles
+    async function copiarTextoLista(selectorItems, btnEl) {
+      const lines = Array.from(document.querySelectorAll(selectorItems))
+        .map((el) => el.getAttribute('data-copy-text'))
+        .filter(Boolean);
+      if (!lines.length || !btnEl) return;
+
+      const textToCopy = lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        const prev = btnEl.textContent;
+        btnEl.textContent = '✓ Copiado';
+        setTimeout(() => {
+          btnEl.textContent = prev;
+        }, 1600);
+      } catch (e) {}
+    }
+
+    const btnCopiarPalabras = document.getElementById('btnCopiarPalabras');
+    if (btnCopiarPalabras) {
+      btnCopiarPalabras.addEventListener('click', () => {
+        copiarTextoLista('#listaPalabrasClave .kw-item', btnCopiarPalabras);
+      });
+    }
+
+    const btnCopiarRecomendaciones = document.getElementById('btnCopiarRecomendaciones');
+    if (btnCopiarRecomendaciones) {
+      btnCopiarRecomendaciones.addEventListener('click', () => {
+        copiarTextoLista('#listaRecomendaciones .rec-item', btnCopiarRecomendaciones);
+      });
+    }
+
+    // Usar un libro recomendado como nueva referencia
+    document.querySelectorAll('.js-use-as-base').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bookVal = btn.getAttribute('data-book');
+        const selectRec = document.getElementById('libro_recomendar');
+        const formRec = document.getElementById('formRecomendar');
+        if (!bookVal || !selectRec || !formRec) return;
+
+        selectRec.value = bookVal;
+        if (typeof formRec.requestSubmit === 'function') {
+          formRec.requestSubmit();
+        } else {
+          formRec.submit();
+        }
       });
     });
 
-    const resultados = document.getElementById('resultados');
+    // Filtro rápido por título en selectores de libros
+    document.querySelectorAll('.js-select-filter').forEach((input) => {
+      const targetId = input.getAttribute('data-target');
+      const selectEl = document.getElementById(targetId);
+      if (!selectEl) return;
+
+      const originalOptions = Array.from(selectEl.options).map((opt) => ({
+        value: opt.value,
+        text: opt.text,
+        title: opt.title,
+        selected: opt.selected
+      }));
+
+      input.addEventListener('input', () => {
+        const term = input.value.trim().toLowerCase();
+        const prevSelected = selectEl.value;
+        selectEl.innerHTML = '';
+
+        const filtered = originalOptions.filter(
+          (o) => !term || o.text.toLowerCase().includes(term) || o.value.toLowerCase().includes(term)
+        );
+
+        if (filtered.length === 0) {
+          const emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = 'Sin coincidencias';
+          emptyOpt.disabled = true;
+          selectEl.appendChild(emptyOpt);
+          return;
+        }
+
+        filtered.forEach((o) => {
+          const opt = document.createElement('option');
+          opt.value = o.value;
+          opt.textContent = o.text;
+          if (o.title) opt.title = o.title;
+          if (o.value === prevSelected) opt.selected = true;
+          selectEl.appendChild(opt);
+        });
+      });
+    });
+
+    // Estado de carga y prevención de doble envío
+    document.querySelectorAll('form[data-loading]').forEach((form) => {
+      form.addEventListener('submit', () => {
+        const msg = form.getAttribute('data-loading') || 'Procesando solicitud...';
+        const sub = form.getAttribute('data-loading-sub') || 'Esto puede tomar unos segundos según el volumen de libros.';
+        const textEl = document.getElementById('loadingText');
+        const subEl = document.getElementById('loadingSub');
+
+        if (textEl) textEl.textContent = msg;
+        if (subEl) subEl.textContent = sub;
+        if (loadingOverlay) loadingOverlay.classList.add('active');
+
+        document.querySelectorAll('form button[type="submit"]').forEach((btn) => {
+          btn.disabled = true;
+        });
+      });
+    });
+
+    // Escape oculta el overlay de carga si queda visible
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && loadingOverlay && loadingOverlay.classList.contains('active')) {
+        loadingOverlay.classList.remove('active');
+        document.querySelectorAll('form button[type="submit"]').forEach((btn) => {
+          btn.disabled = false;
+        });
+      }
+    });
+
+    const resultados = document.getElementById('resultadosWrapper');
     if (resultados) {
       resultados.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
